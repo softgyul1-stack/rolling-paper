@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>시우쌤의 롤링페이퍼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Nanum+Barun+Gothic:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dot: #ece3d5;
+      --paper-bg: #faf6ef;
+      --card-surface: #fffdfa;
+      --ink-main: #3d352e;
+      --ink-muted: #7c7065;
+      --accent-rose: #f4728d;
+      --accent-rose-dark: #df5874;
+      --accent-badge-pink: #ffe1e8;
+      --accent-badge-yellow: #fff1b8;
+      --border-soft: #eee4d6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--paper-bg);
+      background-image: radial-gradient(var(--bg-dot) 1.35px, transparent 1.35px);
+      background-size: 20px 20px;
+      color: var(--ink-main);
+      font-family: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .page-shell {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 14px calc(112px + env(safe-area-inset-bottom, 16px));
+    }
+
+    .hero-card {
+      position: relative;
+      background: var(--card-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 18px 20px;
+      box-shadow: 0 8px 22px rgba(116, 94, 72, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .to-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-badge-pink);
+      color: #b84a62;
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #f8c7d2;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-badge-yellow);
+      color: #8c6d1f;
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #f4dc86;
+    }
+
+    .main-title {
+      margin: 2px 0 4px;
+      font-family: 'NanumBarunGothic', 'NanumBarunGothicOTF', sans-serif;
+      font-size: clamp(1.55rem, 3.8vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #362e28;
+    }
+
+    .sub-caption {
+      margin: 0;
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .status-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .card-actions {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-action-btn {
+      border: 1px solid #e6dac9;
+      background: #fffdf9;
+      color: #5b5046;
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .mini-action-btn:hover {
+      background: #fff3f6;
+      border-color: #f3b8c6;
+    }
+
+    .sort-group {
+      display: inline-flex;
+      background: #f4ece0;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      margin-left: auto;
+    }
+
+    .sort-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .sort-btn.active {
+      background: #2f2a26;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 14px;
+      align-items: start;
+    }
+
+    .memo-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 10px;
+    }
+
+    .memo-stage {
+      position: relative;
+      width: 100%;
+      max-width: 345px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .memo-stage.expandable {
+      cursor: pointer;
+    }
+
+    .memo-stage.expandable:hover .memo-text {
+      opacity: 0.82;
+    }
+
+    .memo-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .memo-sticker-corner {
+      position: absolute;
+      top: 10%;
+      left: 14%;
+      z-index: 3;
+      font-size: 1.25rem;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .memo-stage.shape-dino .memo-sticker-corner {
+      top: 14%;
+      left: 13%;
+    }
+
+    .memo-stage.shape-dog .memo-sticker-corner {
+      top: 12%;
+      right: 14%;
+      left: auto;
+    }
+
+    .memo-stage.shape-cat .memo-sticker-corner,
+    .memo-stage.shape-rabbit .memo-sticker-corner {
+      top: 22%;
+      left: 16%;
+    }
+
+    .memo-content {
+      position: relative;
+      z-index: 2;
+      width: 78%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 6px;
+    }
+
+    .memo-stage.shape-apple .memo-content {
+      padding-top: 41px;
+      width: 78%;
+    }
+
+    .memo-stage.shape-cat .memo-content {
+      padding-top: 79px;
+      width: 74%;
+    }
+
+    .memo-stage.shape-dog .memo-content {
+      padding-top: 77px;
+      width: 72%;
+    }
+
+    .memo-stage.shape-rabbit .memo-content {
+      padding-top: 87px;
+      width: 74%;
+    }
+
+    .memo-stage.shape-dino .memo-content {
+      padding-top: 77px;
+      width: 72%;
+      padding-right: 12px;
+    }
+
+    .memo-stage.shape-monkey .memo-content {
+      padding-top: 62px;
+      width: 72%;
+    }
+
+    .memo-stage.shape-penguin .memo-content {
+      padding-top: 88px;
+      width: 72%;
+    }
+
+    .memo-text {
+      font-family: 'Gaegu', cursive;
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #3a322c;
+      word-break: break-word;
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      max-width: 100%;
+      margin: 0 0 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .memo-stage.shape-dino .memo-text {
+      display: block;
+      -webkit-line-clamp: unset;
+      -webkit-box-orient: unset;
+      overflow: visible;
+    }
+
+    .memo-line {
+      width: 56%;
+      height: 1px;
+      background: rgba(85, 70, 56, 0.16);
+      margin: 0 auto 6px;
+    }
+
+    .memo-author {
+      font-family: 'Gaegu', cursive;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #4d4239;
+      margin: 0 0 2px;
+      line-height: 1.15;
+    }
+
+    .memo-time {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 0.72rem;
+      color: #82766a;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .fab-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(18px + env(safe-area-inset-bottom, 12px));
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 40;
+      padding: 0 16px;
+    }
+
+    .fab-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--accent-rose);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(223, 88, 116, 0.34);
+      cursor: pointer;
+    }
+
+    .fab-btn:hover {
+      background: var(--accent-rose-dark);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 37, 30, 0.42);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #fffdf9;
+      border-radius: 24px;
+      border: 1.5px solid var(--border-soft);
+      padding: 20px 18px 22px;
+      box-shadow: 0 18px 40px rgba(45, 35, 25, 0.22);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: 'NanumBarunGothic', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #362e28;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: #f8f1e7;
+      color: #5c5147;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #564b41;
+      margin-bottom: 6px;
+    }
+
+    .choice-chip {
+      border: 1.5px solid #e7dccd;
+      background: #fcf9f4;
+      color: #4c4239;
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .choice-chip.selected {
+      border-color: var(--accent-rose);
+      background: #fff0f3;
+      color: #b5455c;
+      font-weight: 700;
+    }
+
+    .color-row, .emoji-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+    }
+
+    .color-swatch.selected {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent-rose);
+    }
+
+    .emoji-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid #e7dccd;
+      background: #fcf9f4;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .emoji-btn.selected {
+      border-color: var(--accent-rose);
+      background: #fff0f3;
+    }
+
+    .text-input, .textarea-input {
+      width: 100%;
+      border: 1.5px solid #e5d9c9;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #362e28;
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 0.92rem;
+      padding: 9px 11px;
+      outline: none;
+    }
+
+    .textarea-input {
+      font-family: 'Gaegu', cursive;
+      font-size: 1.15rem;
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .text-input:focus, .textarea-input:focus {
+      border-color: var(--accent-rose);
+    }
+
+    .char-meta {
+      display: flex;
+      justify-content: flex-end;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent-rose);
+      color: #ffffff;
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-rose-dark);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .detail-card {
+      width: 100%;
+      max-width: 400px;
+      background: #fffdf9;
+      border-radius: 24px;
+      border: 2px solid var(--detail-stroke, #86bae6);
+      padding: 22px 20px;
+      box-shadow: 0 18px 40px rgba(45, 35, 25, 0.22);
+      text-align: center;
+    }
+
+    .detail-box {
+      background: var(--detail-fill, #dceeff);
+      border: 1.5px solid var(--detail-stroke, #86bae6);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin: 12px 0 14px;
+    }
+
+    .detail-sticker {
+      font-size: 1.6rem;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .detail-message {
+      font-family: 'Gaegu', cursive;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #362e28;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0 0 12px;
+      transition: padding-top 0.15s ease;
+    }
+
+    .detail-box.shape-cat .detail-message,
+    .detail-box.shape-dog .detail-message,
+    .detail-box.shape-rabbit .detail-message,
+    .detail-box.shape-dino .detail-message,
+    .detail-box.shape-apple .detail-message,
+    .detail-box.shape-monkey .detail-message,
+    .detail-box.shape-penguin .detail-message {
+      padding-top: 10px;
+    }
+
+    .detail-author {
+      font-family: 'Gaegu', cursive;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #4f443b;
+      margin: 0 0 3px;
+    }
+
+    .detail-time {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 0.78rem;
+      color: #7c7065;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-card">
+      <div class="hero-top-row">
+        <span class="to-badge">💌 To. 시우쌤께</span>
+        <span class="count-badge" id="countBadge">✏️ 총 0개의 마음</span>
+      </div>
+      <h1 class="main-title">시우쌤의 롤링페이퍼</h1>
+      <p class="sub-caption">시우쌤에게 전하고 싶은 마음을 모양 메모지로 남겨주세요.</p>
+    </header>
+
+    <div class="toolbar">
+      <span class="status-note" id="syncStatus">마음을 불러오는 중...</span>
+      <div class="sort-group" role="group" aria-label="정렬 순서">
+        <button type="button" class="sort-btn active" id="sortLatestBtn">최신순</button>
+        <button type="button" class="sort-btn" id="sortOldestBtn">오래된순</button>
+      </div>
+    </div>
+
+    <main class="notes-grid" id="notesGrid"></main>
+  </div>
+
+  <div class="fab-wrap">
+    <button type="button" class="fab-btn" id="openModalBtn">
+      <span>✏️</span>
+      <span>마음 남기기</span>
+    </button>
+  </div>
+
+  <!-- Write Modal -->
+  <div class="modal-backdrop" id="writeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">시우쌤께 마음 남기기</h2>
+        <button type="button" class="modal-close" id="closeWriteModalBtn" aria-label="닫기">✕</button>
+      </div>
+
+      <form id="memoForm">
+        <div class="field-group">
+          <span class="field-label">메모지 모양</span>
+          <div class="shape-grid" id="shapeSelector">
+            <button type="button" class="choice-chip selected" data-shape="apple">🍎 사과</button>
+            <button type="button" class="choice-chip" data-shape="rabbit">🐰 토끼</button>
+            <button type="button" class="choice-chip" data-shape="dino">🦖 공룡</button>
+            <button type="button" class="choice-chip" data-shape="cat">🐱 고양이</button>
+            <button type="button" class="choice-chip" data-shape="dog">🐶 강아지</button>
+            <button type="button" class="choice-chip" data-shape="monkey">🐵 원숭이</button>
+            <button type="button" class="choice-chip" data-shape="penguin">🐧 펭귄</button>
+            <button type="button" class="choice-chip" data-shape="tiger">🐯 호랑이</button>
+            <button type="button" class="choice-chip" data-shape="mouse">🐭 쥐</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">파스텔 색상</span>
+          <div class="color-row" id="colorSelector"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">스티커 이모지</span>
+          <div class="emoji-row" id="emojiSelector"></div>
+        </div>
+
+        <div class="field-group" id="tigerPatternGroup" style="display: none;">
+          <span class="field-label">호랑이 무늬</span>
+          <div class="color-row">
+            <button type="button" class="choice-chip selected" id="tigerPatternOnBtn">무늬 있음</button>
+            <button type="button" class="choice-chip" id="tigerPatternOffBtn">무늬 없음</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="authorInput">보내는 사람 (필수)</label>
+          <input
+            type="text"
+            id="authorInput"
+            class="text-input"
+            maxlength="20"
+            placeholder="이름 또는 별명을 꼭 입력해주세요"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="messageInput">전할 마음 (최대 200자)</label>
+          <textarea
+            id="messageInput"
+            class="textarea-input"
+            maxlength="200"
+            placeholder="시우쌤께 감사하거나 응원하는 메시지를 적어보세요..."
+            required
+          ></textarea>
+          <div class="char-meta"><span id="charCount">0</span> / 200자</div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitMemoBtn">롤링페이퍼에 붙이기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detail Modal on click -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="detail-card" id="detailCard">
+      <div class="modal-header">
+        <h2 class="modal-title" id="detailModalTitle">남겨진 마음 전체 보기</h2>
+        <button type="button" class="modal-close" id="closeDetailModalBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="detail-box" id="detailBox">
+        <div class="detail-sticker" id="detailSticker">✨</div>
+        <p class="detail-message" id="detailMessage"></p>
+        <div class="memo-line"></div>
+        <p class="detail-author" id="detailAuthor"></p>
+        <p class="detail-time" id="detailTime"></p>
+      </div>
+      <button type="button" class="submit-btn" id="closeDetailBottomBtn">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyyfUJNlXvSLl1o4ljJGkxppXkqOLWN3hnITXI_dLrQ-UY4I7KpkvwrPtgQ0GYoglMa/exec';
+      const LIKED_KEY = 'siwoo_rolling_paper_v98_liked';
+
+      const SHAPE_COLORS = {
+        apple:   { fill: '#fff7d4', stroke: '#f46a53', label: '사과' },
+        rabbit:  { fill: '#ffe8f0', stroke: '#f5b8cf', label: '토끼' },
+        dino:    { fill: '#dff7c8', stroke: '#4ea832', label: '공룡' },
+        cat:     { fill: '#fff9cc', stroke: '#e6d36a', label: '고양이' },
+        dog:     { fill: '#ffe8d6', stroke: '#dc9f6c', label: '강아지' },
+        monkey:  { fill: '#ffe8d6', stroke: '#dc9f6c', label: '원숭이' },
+        penguin: { fill: '#ffffff', stroke: '#6c655e', label: '펭귄' },
+        tiger:   { fill: '#ffffff', stroke: '#6c655e', label: '호랑이' },
+        mouse:   { fill: '#ffffff', stroke: '#6c655e', label: '쥐' }
+      };
+
+      const PALETTES = [
+        { id: 'bw', fill: '#ffffff', stroke: '#6c655e', label: '회색흰색' },
+        { id: 'pink', fill: '#ffe8f0', stroke: '#f5b8cf', label: '핑크' },
+        { id: 'mint-dino', fill: '#dff7c8', stroke: '#4ea832', label: '공룡그린' },
+        { id: 'cat-yellow', fill: '#fff9cc', stroke: '#e6d36a', label: '고양이노랑' },
+        { id: 'sky', fill: '#dceeff', stroke: '#76addb', label: '하늘' },
+        { id: 'peach', fill: '#ffe8d6', stroke: '#dc9f6c', label: '복숭아' }
+      ];
+
+      const EMOJIS = ['✨', '💌', '🍀', '💖', '🌟', '🌷'];
+
+      let state = {
+        notes: [],
+        likedIds: [],
+        sortOrder: 'latest',
+        selectedShape: 'apple',
+        selectedPalette: { ...SHAPE_COLORS.apple },
+        selectedEmoji: EMOJIS[0],
+        tigerPattern: true,
+        isSubmitting: false
+      };
+
+      function loadLikedIds() {
+        try {
+          const raw = window.localStorage ? window.localStorage.getItem(LIKED_KEY) : null;
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) state.likedIds = parsed;
+          }
+        } catch (err) {
+          state.likedIds = [];
+        }
+      }
+
+      function saveLikedIds() {
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(LIKED_KEY, JSON.stringify(state.likedIds));
+          }
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      function setSyncStatus(text) {
+        const el = document.getElementById('syncStatus');
+        if (el) el.textContent = text;
+      }
+
+      // 시트 D열(createdAt)에 모양/색상/스티커/좋아요 메타데이터가 들어있으면 함께 복원
+      function parseMemoRecord(raw) {
+        const defaultShape = 'apple';
+        const defaultPalette = SHAPE_COLORS[defaultShape];
+        let shape = raw.shape || defaultShape;
+        let fill = raw.fill || defaultPalette.fill;
+        let stroke = raw.stroke || defaultPalette.stroke;
+        let emoji = raw.emoji || '✨';
+        let tigerPattern = raw.tigerPattern !== false;
+        let likes = Math.max(0, Number(raw.likes || 0));
+        let createdAt = raw.createdAt || new Date().toISOString();
+
+        if (typeof raw.createdAt === 'string' && raw.createdAt.trim().startsWith('{')) {
+          try {
+            const meta = JSON.parse(raw.createdAt);
+            if (meta.createdAt) createdAt = meta.createdAt;
+            if (meta.shape && SHAPE_COLORS[meta.shape]) shape = meta.shape;
+            if (meta.fill) fill = meta.fill;
+            if (meta.stroke) stroke = meta.stroke;
+            if (meta.emoji) emoji = meta.emoji;
+            if (typeof meta.tigerPattern === 'boolean') tigerPattern = meta.tigerPattern;
+            if (typeof meta.likes === 'number') likes = Math.max(0, meta.likes);
+          } catch (err) {
+            // 일반 날짜 문자열인 경우 그대로 유지
+          }
+        }
+
+        const fallback = SHAPE_COLORS[shape] || defaultPalette;
+        return {
+          id: String(raw.id || Date.now()),
+          author: String(raw.author || '').trim(),
+          text: String(raw.text || '').trim(),
+          shape,
+          fill: fill || fallback.fill,
+          stroke: stroke || fallback.stroke,
+          emoji,
+          tigerPattern,
+          likes,
+          createdAt
+        };
+      }
+
+      function serializeCreatedAtMeta(note) {
+        return JSON.stringify({
+          createdAt: note.createdAt,
+          shape: note.shape || 'apple',
+          fill: note.fill || SHAPE_COLORS.apple.fill,
+          stroke: note.stroke || SHAPE_COLORS.apple.stroke,
+          emoji: note.emoji || '✨',
+          tigerPattern: note.tigerPattern !== false,
+          likes: Math.max(0, Number(note.likes || 0))
+        });
+      }
+
+      async function fetchNotesFromSheet() {
+        setSyncStatus('스프레드시트에서 마음을 불러오는 중...');
+        try {
+          const res = await fetch(SCRIPT_URL, { cache: 'no-store' });
+          const data = await res.json();
+          if (!data || data.ok === false) {
+            throw new Error((data && data.error) || '불러오기 실패');
+          }
+          const rows = Array.isArray(data.memos) ? data.memos : [];
+          state.notes = rows
+            .filter(function (item) { return item && (item.author || item.text); })
+            .map(parseMemoRecord);
+          renderNotes();
+          setSyncStatus('스프레드시트와 연결됨');
+        } catch (err) {
+          console.error(err);
+          renderNotes();
+          setSyncStatus('불러오기 실패 · Apps Script 배포 권한을 확인해 주세요.');
+        }
+      }
+
+      async function postMemoToSheet(note) {
+        const payloadMemo = {
+          id: note.id,
+          author: note.author,
+          text: note.text,
+          createdAt: serializeCreatedAtMeta(note)
+        };
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'create', memo: payloadMemo })
+        });
+        const data = await res.json();
+        if (!data || data.ok === false) {
+          throw new Error((data && data.error) || '저장 실패');
+        }
+        return data;
+      }
+
+      function formatKoreanTime(isoString) {
+        const d = new Date(isoString);
+        if (Number.isNaN(d.getTime())) return '방금 전';
+        const month = d.getMonth() + 1;
+        const day = d.getDate();
+        let hours = d.getHours();
+        const minutes = String(d.getMinutes()).padStart(2, '0');
+        const period = hours >= 12 ? '오후' : '오전';
+        hours = hours % 12;
+        if (hours === 0) hours = 12;
+        return month + '월 ' + day + '일 ' + period + ' ' + hours + ':' + minutes;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getMemoPreviewText(text, shape) {
+        const normalized = String(text || '').trim().replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        if (shape === 'dino') {
+          if (normalized.length > 10) {
+            return normalized.slice(0, 10) + '...';
+          }
+          return normalized;
+        }
+        const firstLine = normalized.split('\n')[0] || '';
+        const hasMore = normalized.indexOf('\n') >= 0 || firstLine.length > 26;
+        const clipped = firstLine.length > 26 ? firstLine.slice(0, 14) : firstLine;
+        return hasMore ? clipped + '...' : clipped;
+      }
+
+      function canExpandMemo(text, shape) {
+        const normalized = String(text || '').trim().replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        if (!normalized) return false;
+        if (shape === 'dino') {
+          return normalized.length > 10;
+        }
+        if (normalized.indexOf('\n') >= 0) return true;
+        return normalized.length > 26;
+      }
+
+      function renderShapeSvg(shape, fill, stroke, tigerPattern) {
+        const f = escapeHtml(fill);
+        const s = escapeHtml(stroke);
+
+        switch (shape) {
+          case 'rabbit':
+            return (
+              '<svg class="memo-svg" viewBox="0 0 220 220" aria-hidden="true">' +
+                '<g transform="translate(110 110) scale(1.06) translate(-110 -110)">' +
+                  '<path d="M84 76 C75 46, 77 14, 92 14 C105 14, 106 46, 105 73 C106 46, 108 14, 121 14 C135 14, 135 46, 126 76 C158 84, 180 108, 180 138 C180 174, 148 196, 110 196 C72 196, 40 174, 40 138 C40 108, 58 84, 84 76 Z" fill="' + f + '" stroke="' + s + '" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />' +
+                  '<line x1="12" y1="125" x2="41" y2="131" stroke="' + s + '" stroke-width="2.4" stroke-linecap="round" />' +
+                  '<line x1="15" y1="146" x2="42" y2="144" stroke="' + s + '" stroke-width="2.4" stroke-linecap="round" />' +
+                  '<line x1="208" y1="125" x2="179" y2="131" stroke="' + s + '" stroke-width="2.4" stroke-linecap="round" />' +
+                  '<line x1="205" y1="146" x2="178" y2="144" stroke="' + s + '" stroke-width="2.4" stroke-linecap="round" />' +
+                '</g>' +
+              '</svg>'
+            );
+          case 'dino':
+            return (
+              '<svg class="memo-svg" viewBox="0 0 220 220" aria-hidden="true">' +
+                '<g transform="translate(110 110) scale(1.06) translate(-110 -110)">' +
+                  '<path d="M92 66 C98 48, 105 36, 110 36 C115 36, 122 48, 128 66 Z" fill="#f7e27d" stroke="' + s + '" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />' +
+                  '<path d="M139 83 C156 73, 173 70, 177 76 C175 84, 171 98, 167 114 Z" fill="#f7e27d" stroke="' + s + '" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />' +
+                  '<path d="M172 125 C187 131, 199 137, 199 141 C199 145, 187 151, 172 157 Z" fill="#f7e27d" stroke="' + s + '" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />' +
+                  '<path d="M44 182 C42 122, 62 60, 110 60 C156 60, 176 112, 176 182 C136 184, 84 184, 44 182 Z" fill="' + f + '" stroke="' + s + '" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />' +
+                '</g>' +
+              '</svg>'
+            );
+          case 'cat':
+            return (
+              '<svg class="memo-svg" viewBox="0 0 220 220" aria-hidden="true">' +
+                '<g transform="translate(110 110) scale(1.06) translate(-110 -110)">' +
+                  '<path d="M54 88 C52 62, 54 44, 62 42 C70 40, 82 54, 96 68" fill="' + f + '" stroke="' + s + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />' +
+                  '<path d="M166 88 C168 62, 166 44, 158 42 C150 40, 138 54, 124 68" fill="' + f + '" stroke="' + s + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />' +
+                  '<path d="M42 132 C42 90, 72 64, 110 64 C148 64, 178 90, 178 132 C178 170, 148 194, 110 194 C72 194, 42 170, 42 132 Z" fill="' + f + '" stroke="' + s + '" stroke-width="3.2" stroke-linejoin="round" />' +
+                  '<line x1="14" y1="125" x2="42" y2="130" stroke="' + s + '" stroke-width="2.4" stroke-linecap="round" />' +
+                  '<line x1="16" y1="145" x2="43" y2="144" stroke="' + s + '" stroke-width="2.4" stroke-linecap="round" />' +
+                  '<line x1="206" y1="125" x2="178" y2="130" stroke="' + s + '" stroke-width="2.4" stroke-linecap="round" />' +
+                  '<line x1="204" y1="145" x2="177" y2="144" stroke="' + s + '" stroke-width="2.4" stroke-linecap="round" />' +
+                '</g>' +
+              '</svg>'
+            );
+          case 'dog':
+            return (
+              '<svg class="memo-svg" viewBox="0 0 220 220" aria-hidden="true">' +
+                '<g transform="translate(110 110) scale(1.06) translate(-110 -110)">' +
+                  '<path d="M62 76 C32 72, 20 98, 22 128 C24 148, 42 154, 54 142 C60 136, 62 124, 62 114" fill="' + f + '" stroke="' + s + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />' +
+                  '<path d="M158 76 C188 72, 200 98, 198 128 C196 148, 178 154, 166 142 C160 136, 158 124, 158 114" fill="' + f + '" stroke="' + s + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />' +
+                  '<circle cx="110" cy="120" r="60" fill="' + f + '" stroke="' + s + '" stroke-width="3.4" />' +
+                '</g>' +
+              '</svg>'
+            );
+          case 'apple':
+            return (
+              '<svg class="memo-svg" viewBox="0 0 220 220" aria-hidden="true">' +
+                '<g transform="translate(110 110) scale(1.04) translate(-110 -110)">' +
+                  '<path d="M112 46 C120 26, 138 18, 148 22 C142 36, 127 45, 112 46 Z" fill="#68b838" stroke="#457d22" stroke-width="2.0" stroke-linejoin="round" />' +
+                  '<path d="M110 44 C154 44, 182 70, 182 112 C182 156, 152 184, 110 184 C68 184, 38 156, 38 112 C38 70, 66 44, 110 44 Z" fill="' + f + '" stroke="#f46a53" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />' +
+                '</g>' +
+              '</svg>'
+            );
+          case 'monkey':
+            return (
+              '<svg class="memo-svg" viewBox="0 0 220 220" aria-hidden="true">' +
+                '<g transform="translate(110 110) scale(0.95) translate(-110 -110)">' +
+                  '<path d="M52 108 C24 104, 18 144, 48 150" fill="' + f + '" stroke="' + s + '" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />' +
+                  '<path d="M168 108 C196 104, 202 144, 172 150" fill="' + f + '" stroke="' + s + '" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" />' +
+                  '<path d="M46 118 C46 66, 74 44, 110 44 C146 44, 174 66, 174 118 C174 162, 146 184, 110 184 C74 184, 46 162, 46 118 Z" fill="' + f + '" stroke="' + s + '" stroke-width="3.4" stroke-linejoin="round" />' +
+                  '<path d="M47.5 118 C47.5 67, 75 45.5, 110 45.5 C145 45.5, 172.5 67, 172.5 118 C167 103, 155 95, 141 95 C127 95, 117 103, 110 116 C103 103, 93 95, 79 95 C65 95, 53 103, 47.5 118 Z" fill="' + s + '" stroke="' + s + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />' +
+                '</g>' +
+              '</svg>'
+            );
+          case 'penguin':
+            return (
+              '<svg class="memo-svg" viewBox="0 0 220 220" aria-hidden="true">' +
+                '<g transform="translate(110 118) scale(1.08 0.88) translate(-110 -116)">' +
+                  '<path d="M44 116 C44 66, 74 44, 110 44 C146 44, 176 66, 176 116 C176 160, 146 184, 110 184 C74 184, 44 160, 44 116 Z" fill="' + f + '" stroke="' + s + '" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />' +
+                  '<path d="M91 124 C91 114, 128 114, 128 124 C128 133, 116 137, 107 137 C97 137, 91 132, 91 124 Z" fill="#f9aa4d" />' +
+                '</g>' +
+              '</svg>'
+            );
+          case 'tiger': {
+            const showTigerPattern = tigerPattern !== false;
+            const tigerStripes = showTigerPattern
+              ? (
+                  '<line x1="110" y1="62" x2="110" y2="96" stroke="' + s + '" stroke-width="5.4" stroke-linecap="round" />' +
+                  '<line x1="96" y1="76" x2="124" y2="76" stroke="' + s + '" stroke-width="5.0" stroke-linecap="round" />' +
+                  '<line x1="98" y1="88" x2="122" y2="88" stroke="' + s + '" stroke-width="5.0" stroke-linecap="round" />' +
+                  '<path d="M43 112 C52 112, 58 115, 62 117" fill="none" stroke="' + s + '" stroke-width="5.0" stroke-linecap="round" />' +
+                  '<path d="M43 132 C52 132, 58 134, 62 136" fill="none" stroke="' + s + '" stroke-width="5.0" stroke-linecap="round" />' +
+                  '<path d="M177 112 C168 112, 162 115, 158 117" fill="none" stroke="' + s + '" stroke-width="5.0" stroke-linecap="round" />' +
+                  '<path d="M177 132 C168 132, 162 134, 158 136" fill="none" stroke="' + s + '" stroke-width="5.0" stroke-linecap="round" />'
+                )
+              : '';
+            return (
+              '<svg class="memo-svg" viewBox="0 0 220 220" aria-hidden="true">' +
+                '<g transform="translate(110 110) scale(0.95) translate(-110 -110)">' +
+                  '<circle cx="56" cy="66" r="20" fill="' + f + '" stroke="' + s + '" stroke-width="3.3" />' +
+                  '<circle cx="164" cy="66" r="20" fill="' + f + '" stroke="' + s + '" stroke-width="3.3" />' +
+                  '<path d="M40 124 C40 80, 70 58, 110 58 C150 58, 180 80, 180 124 C180 166, 150 188, 110 188 C70 188, 40 166, 40 124 Z" fill="' + f + '" stroke="' + s + '" stroke-width="3.5" stroke-linejoin="round" />' +
+                  tigerStripes +
+                '</g>' +
+              '</svg>'
+            );
+          }
+          case 'mouse':
+            return (
+              '<svg class="memo-svg" viewBox="0 0 220 220" aria-hidden="true">' +
+                '<g transform="translate(110 110) scale(0.95) translate(-110 -110)">' +
+                  '<circle cx="60" cy="72" r="23" fill="#ffd6e6" stroke="' + s + '" stroke-width="3.4" />' +
+                  '<circle cx="160" cy="72" r="23" fill="#ffd6e6" stroke="' + s + '" stroke-width="3.4" />' +
+                  '<path d="M36 96 C36 74, 62 66, 110 66 C158 66, 184 74, 184 96 C184 128, 146 186, 110 188 C74 186, 36 128, 36 96 Z" fill="' + f + '" stroke="' + s + '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />' +
+                  '<line x1="12" y1="112" x2="43" y2="118" stroke="' + s + '" stroke-width="2.8" stroke-linecap="round" />' +
+                  '<line x1="16" y1="132" x2="50" y2="136" stroke="' + s + '" stroke-width="2.8" stroke-linecap="round" />' +
+                  '<line x1="208" y1="112" x2="177" y2="118" stroke="' + s + '" stroke-width="2.8" stroke-linecap="round" />' +
+                  '<line x1="204" y1="132" x2="170" y2="136" stroke="' + s + '" stroke-width="2.8" stroke-linecap="round" />' +
+                '</g>' +
+              '</svg>'
+            );
+          default:
+            return (
+              '<svg class="memo-svg" viewBox="0 0 220 220" aria-hidden="true">' +
+                '<rect x="34" y="34" width="152" height="152" rx="18" ry="18" fill="' + f + '" stroke="' + s + '" stroke-width="3.4" stroke-linejoin="round" />' +
+              '</svg>'
+            );
+        }
+      }
+
+      function renderSelectors() {
+        const colorWrap = document.getElementById('colorSelector');
+        if (colorWrap) {
+          const visiblePalettes = PALETTES.filter(function (p) {
+            return p.id !== 'bw' || (state.selectedShape === 'penguin' || state.selectedShape === 'tiger' || state.selectedShape === 'mouse');
+          });
+          colorWrap.innerHTML = visiblePalettes.map(function (p) {
+            const idx = PALETTES.indexOf(p);
+            const active = (p.fill === state.selectedPalette.fill && p.stroke === state.selectedPalette.stroke) ? 'selected' : '';
+            return '<button type="button" class="color-swatch ' + active + '" data-palette-idx="' + idx + '" title="' + escapeHtml(p.label) + '" aria-label="' + escapeHtml(p.label) + '" style="background:' + p.fill + ';border-color:' + p.stroke + ';"></button>';
+          }).join('');
+        }
+
+        const emojiWrap = document.getElementById('emojiSelector');
+        if (emojiWrap) {
+          emojiWrap.innerHTML = EMOJIS.map(function (em) {
+            const active = em === state.selectedEmoji ? 'selected' : '';
+            return '<button type="button" class="emoji-btn ' + active + '" data-emoji="' + escapeHtml(em) + '">' + escapeHtml(em) + '</button>';
+          }).join('');
+        }
+
+        const tigerGroup = document.getElementById('tigerPatternGroup');
+        if (tigerGroup) {
+          tigerGroup.style.display = state.selectedShape === 'tiger' ? 'block' : 'none';
+        }
+        const onBtn = document.getElementById('tigerPatternOnBtn');
+        const offBtn = document.getElementById('tigerPatternOffBtn');
+        if (onBtn) onBtn.classList.toggle('selected', state.tigerPattern !== false);
+        if (offBtn) offBtn.classList.toggle('selected', state.tigerPattern === false);
+      }
+
+      function selectShape(shapeKey) {
+        state.selectedShape = shapeKey;
+        if (SHAPE_COLORS[shapeKey]) {
+          state.selectedPalette = { ...SHAPE_COLORS[shapeKey] };
+        }
+        document.querySelectorAll('#shapeSelector .choice-chip').forEach(function (btn) {
+          btn.classList.toggle('selected', btn.getAttribute('data-shape') === shapeKey);
+        });
+        renderSelectors();
+      }
+
+      function selectPalette(index) {
+        if (PALETTES[index]) {
+          state.selectedPalette = { ...PALETTES[index] };
+          renderSelectors();
+        }
+      }
+
+      function selectEmoji(emoji) {
+        state.selectedEmoji = emoji;
+        renderSelectors();
+      }
+
+      function updateCharCount() {
+        const msgEl = document.getElementById('messageInput');
+        const cntEl = document.getElementById('charCount');
+        if (msgEl && cntEl) {
+          cntEl.textContent = String((msgEl.value || '').length);
+        }
+      }
+
+      function setSortOrder(order) {
+        state.sortOrder = order;
+        const latestBtn = document.getElementById('sortLatestBtn');
+        const oldestBtn = document.getElementById('sortOldestBtn');
+        if (latestBtn) latestBtn.classList.toggle('active', order === 'latest');
+        if (oldestBtn) oldestBtn.classList.toggle('active', order === 'oldest');
+        renderNotes();
+      }
+
+      function getSortedNotes() {
+        const list = state.notes.slice();
+        list.sort(function (a, b) {
+          const ta = new Date(a.createdAt).getTime() || 0;
+          const tb = new Date(b.createdAt).getTime() || 0;
+          return state.sortOrder === 'latest' ? tb - ta : ta - tb;
+        });
+        return list;
+      }
+
+      function openDetailModal(noteId) {
+        const note = state.notes.find(function (n) { return n.id === noteId; });
+        if (!note) return;
+
+        const shapeColor = SHAPE_COLORS[note.shape] || SHAPE_COLORS.apple;
+        const fill = note.fill || shapeColor.fill;
+        const stroke = note.stroke || shapeColor.stroke;
+        const authorName = (note.author && note.author.trim() && note.author.trim() !== '익명')
+          ? note.author.trim()
+          : '마음을 전한 친구';
+
+        const card = document.getElementById('detailCard');
+        const box = document.getElementById('detailBox');
+        if (card) card.style.setProperty('--detail-stroke', stroke);
+        if (box) {
+          box.className = 'detail-box' + (note.shape ? ' shape-' + note.shape : '');
+          box.style.setProperty('--detail-fill', fill);
+          box.style.setProperty('--detail-stroke', stroke);
+        }
+
+        const stickerEl = document.getElementById('detailSticker');
+        const msgEl = document.getElementById('detailMessage');
+        const authEl = document.getElementById('detailAuthor');
+        const timeEl = document.getElementById('detailTime');
+        const modalEl = document.getElementById('detailModal');
+
+        if (stickerEl) stickerEl.textContent = note.emoji || '✨';
+        if (msgEl) msgEl.textContent = note.text || '';
+        if (authEl) authEl.textContent = 'From. ' + authorName;
+        if (timeEl) timeEl.textContent = formatKoreanTime(note.createdAt);
+        if (modalEl) modalEl.classList.add('open');
+      }
+
+      function closeDetailModal() {
+        const modalEl = document.getElementById('detailModal');
+        if (modalEl) modalEl.classList.remove('open');
+      }
+
+      function renderNotes() {
+        const grid = document.getElementById('notesGrid');
+        const badge = document.getElementById('countBadge');
+        if (!grid) return;
+
+        const sorted = getSortedNotes();
+        if (badge) {
+          badge.textContent = '✏️ 총 ' + sorted.length + '개의 마음';
+        }
+
+        if (sorted.length === 0) {
+          grid.innerHTML = '<div class="hero-card" style="grid-column: 1 / -1; text-align:center;"><p class="sub-caption">아직 남겨진 마음이 없어요. 아래 마음 남기기 버튼을 눌러 첫 마음을 남겨주세요!</p></div>';
+          return;
+        }
+
+        grid.innerHTML = sorted.map(function (note) {
+          const shape = note.shape || 'apple';
+          const fallbackColor = SHAPE_COLORS[shape] || SHAPE_COLORS.apple;
+          const fill = note.fill || fallbackColor.fill;
+          const stroke = note.stroke || fallbackColor.stroke;
+          const fullText = note.text || '';
+          const previewText = getMemoPreviewText(fullText, shape);
+          const canExpand = canExpandMemo(fullText, shape);
+          const authorName = (note.author && note.author.trim() && note.author.trim() !== '익명')
+            ? note.author.trim()
+            : '마음을 전한 친구';
+          const isLiked = state.likedIds.indexOf(note.id) >= 0;
+          const likeCount = Math.max(0, Number(note.likes || 0));
+          const likeIcon = isLiked ? '💖' : '🤍';
+          const likeActiveStyle = isLiked ? ' style="border-color:#f4728d;background:#fff0f3;font-weight:700;"' : '';
+
+          return (
+            '<article class="memo-card">' +
+              '<div class="memo-stage shape-' + escapeHtml(shape) + (canExpand ? ' expandable' : '') + '"' + (canExpand ? ' data-detail-id="' + escapeHtml(note.id) + '" role="button" tabindex="0" aria-label="전체 텍스트 보기"' : '') + '>' +
+                renderShapeSvg(shape, fill, stroke, note.tigerPattern !== false) +
+                '<span class="memo-sticker-corner">' + escapeHtml(note.emoji || '✨') + '</span>' +
+                '<div class="memo-content">' +
+                  '<p class="memo-text">' + escapeHtml(previewText) + '</p>' +
+                  '<div class="memo-line"></div>' +
+                  '<p class="memo-author">From. ' + escapeHtml(authorName) + '</p>' +
+                  '<p class="memo-time">' + escapeHtml(formatKoreanTime(note.createdAt)) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="card-actions">' +
+                '<button type="button" class="mini-action-btn" data-like-id="' + escapeHtml(note.id) + '"' + likeActiveStyle + '>' + likeIcon + ' <span>' + String(likeCount) + '</span></button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      async function handleCreateMemo(event) {
+        if (event && typeof event.preventDefault === 'function') {
+          event.preventDefault();
+        }
+        if (state.isSubmitting) return false;
+
+        const messageEl = document.getElementById('messageInput');
+        const authorEl = document.getElementById('authorInput');
+        const submitBtn = document.getElementById('submitMemoBtn');
+        const author = (authorEl && authorEl.value ? authorEl.value : '').trim();
+        const text = (messageEl && messageEl.value ? messageEl.value : '').trim().slice(0, 200);
+
+        if (!author) {
+          if (authorEl) authorEl.focus();
+          return false;
+        }
+        if (!text) {
+          if (messageEl) messageEl.focus();
+          return false;
+        }
+
+        const newNote = {
+          id: 'note-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+          shape: state.selectedShape || 'apple',
+          fill: (state.selectedPalette && state.selectedPalette.fill) || SHAPE_COLORS.apple.fill,
+          stroke: (state.selectedPalette && state.selectedPalette.stroke) || SHAPE_COLORS.apple.stroke,
+          emoji: state.selectedEmoji || '✨',
+          tigerPattern: state.tigerPattern !== false,
+          author: author,
+          text: text,
+          likes: 0,
+          createdAt: new Date().toISOString()
+        };
+
+        state.isSubmitting = true;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '스프레드시트에 붙이는 중...';
+        }
+
+        try {
+          await postMemoToSheet(newNote);
+          state.notes = [newNote].concat(state.notes);
+          renderNotes();
+          closeModal();
+
+          if (messageEl) messageEl.value = '';
+          if (authorEl) authorEl.value = '';
+          updateCharCount();
+          setSyncStatus('스프레드시트에 저장됨');
+        } catch (err) {
+          console.error(err);
+          alert('저장에 실패했어요. Apps Script 배포 설정과 인터넷 연결을 확인해 주세요.');
+        } finally {
+          state.isSubmitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '롤링페이퍼에 붙이기';
+          }
+        }
+        return false;
+      }
+
+      function toggleLikeNote(id) {
+        const alreadyLiked = state.likedIds.indexOf(id) >= 0;
+        if (alreadyLiked) {
+          state.likedIds = state.likedIds.filter(function (itemId) { return itemId !== id; });
+        } else {
+          state.likedIds = state.likedIds.concat([id]);
+        }
+        const delta = alreadyLiked ? -1 : 1;
+        state.notes = state.notes.map(function (n) {
+          if (n.id !== id) return n;
+          return { ...n, likes: Math.max(0, Number(n.likes || 0) + delta) };
+        });
+        saveLikedIds();
+        renderNotes();
+      }
+
+      function openModal() {
+        state.tigerPattern = true;
+        const authorEl = document.getElementById('authorInput');
+        const msgEl = document.getElementById('messageInput');
+        if (authorEl) authorEl.value = '';
+        if (msgEl) msgEl.value = '';
+
+        const modal = document.getElementById('writeModal');
+        if (modal) modal.classList.add('open');
+        renderSelectors();
+        updateCharCount();
+        setTimeout(function () {
+          if (authorEl) authorEl.focus();
+        }, 60);
+      }
+
+      function closeModal() {
+        state.tigerPattern = true;
+        const modal = document.getElementById('writeModal');
+        if (modal) modal.classList.remove('open');
+      }
+
+      function bindEvents() {
+        const openBtn = document.getElementById('openModalBtn');
+        if (openBtn) openBtn.addEventListener('click', openModal);
+
+        const closeWriteBtn = document.getElementById('closeWriteModalBtn');
+        if (closeWriteBtn) closeWriteBtn.addEventListener('click', closeModal);
+
+        const closeDetailBtn = document.getElementById('closeDetailModalBtn');
+        if (closeDetailBtn) closeDetailBtn.addEventListener('click', closeDetailModal);
+
+        const closeDetailBottomBtn = document.getElementById('closeDetailBottomBtn');
+        if (closeDetailBottomBtn) closeDetailBottomBtn.addEventListener('click', closeDetailModal);
+
+        const sortLatestBtn = document.getElementById('sortLatestBtn');
+        if (sortLatestBtn) sortLatestBtn.addEventListener('click', function () { setSortOrder('latest'); });
+
+        const sortOldestBtn = document.getElementById('sortOldestBtn');
+        if (sortOldestBtn) sortOldestBtn.addEventListener('click', function () { setSortOrder('oldest'); });
+
+        const messageInput = document.getElementById('messageInput');
+        if (messageInput) messageInput.addEventListener('input', updateCharCount);
+
+        const memoForm = document.getElementById('memoForm');
+        if (memoForm) memoForm.addEventListener('submit', handleCreateMemo);
+
+        const shapeSelector = document.getElementById('shapeSelector');
+        if (shapeSelector) {
+          shapeSelector.addEventListener('click', function (e) {
+            const chip = e.target.closest('.choice-chip');
+            if (chip && chip.getAttribute('data-shape')) {
+              selectShape(chip.getAttribute('data-shape'));
+            }
+          });
+        }
+
+        const colorSelector = document.getElementById('colorSelector');
+        if (colorSelector) {
+          colorSelector.addEventListener('click', function (e) {
+            const sw = e.target.closest('.color-swatch');
+            if (sw && sw.hasAttribute('data-palette-idx')) {
+              selectPalette(Number(sw.getAttribute('data-palette-idx')));
+            }
+          });
+        }
+
+        const emojiSelector = document.getElementById('emojiSelector');
+        if (emojiSelector) {
+          emojiSelector.addEventListener('click', function (e) {
+            const em = e.target.closest('.emoji-btn');
+            if (em && em.hasAttribute('data-emoji')) {
+              selectEmoji(em.getAttribute('data-emoji'));
+            }
+          });
+        }
+
+        const tigerOnBtn = document.getElementById('tigerPatternOnBtn');
+        const tigerOffBtn = document.getElementById('tigerPatternOffBtn');
+        if (tigerOnBtn) {
+          tigerOnBtn.addEventListener('click', function () {
+            state.tigerPattern = true;
+            renderSelectors();
+          });
+        }
+        if (tigerOffBtn) {
+          tigerOffBtn.addEventListener('click', function () {
+            state.tigerPattern = false;
+            renderSelectors();
+          });
+        }
+
+        const notesGrid = document.getElementById('notesGrid');
+        if (notesGrid) {
+          notesGrid.addEventListener('click', function (e) {
+            const likeBtn = e.target.closest('[data-like-id]');
+            if (likeBtn && likeBtn.hasAttribute('data-like-id')) {
+              e.stopPropagation();
+              toggleLikeNote(likeBtn.getAttribute('data-like-id'));
+              return;
+            }
+            const stage = e.target.closest('.memo-stage.expandable');
+            if (stage && stage.hasAttribute('data-detail-id')) {
+              openDetailModal(stage.getAttribute('data-detail-id'));
+            }
+          });
+        }
+
+        const writeModal = document.getElementById('writeModal');
+        if (writeModal) {
+          writeModal.addEventListener('click', function (e) {
+            if (e.target === writeModal) closeModal();
+          });
+        }
+
+        const detailModal = document.getElementById('detailModal');
+        if (detailModal) {
+          detailModal.addEventListener('click', function (e) {
+            if (e.target === detailModal) closeDetailModal();
+          });
+        }
+      }
+
+      window.openModal = openModal;
+      window.closeModal = closeModal;
+      window.setSortOrder = setSortOrder;
+      window.updateCharCount = updateCharCount;
+      window.handleCreateMemo = handleCreateMemo;
+
+      function initApp() {
+        loadLikedIds();
+        bindEvents();
+        renderSelectors();
+        renderNotes();
+        fetchNotesFromSheet();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
